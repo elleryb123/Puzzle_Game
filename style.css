@@ -1,4 +1,7 @@
-/* Memory Game - Kid-Friendly Styling */
+/* ==========================================================
+   Kids Puzzle Game
+========================================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,136 +9,506 @@
 }
 
 body {
-    background: linear-gradient(90deg, #FFB3BA 0%, #FFCAB0 16.66%, #FFFFBA 33.33%, #BAE1BA 50%, #BAC7FF 66.66%, #E1BAFF 100%);
-    font-family: 'Arial', sans-serif;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #87CEEB;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     min-height: 100vh;
+
+    overflow-x: hidden;
+
+}
+
+/* ==========================================================
+   Utility
+========================================================== */
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================
+   Loading Screen
+========================================================== */
+
+.loading-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #2196F3;
+
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+
+    color: white;
+
+    z-index: 9999;
+
+}
+
+.loading-screen h1 {
+
+    font-size: 2.2rem;
+
+}
+
+/* ==========================================================
+   Main Game
+========================================================== */
+
+.game-container {
+
+    width: 95%;
+    max-width: 900px;
+
     padding: 20px;
+
 }
 
-#game-container {
-    width: 95%; /* Almost full screen on mobile */
-    max-width: 640px; /* Limits size on tablets/desktops */
-}
+/* ==========================================================
+   Header
+========================================================== */
 
-/* Screen management */
-.screen {
-    display: none;
-}
+.game-header {
 
-.screen.active {
-    display: block;
-}
-
-.memory-grid {
-    display: grid;
-    gap: 8px;
-}
-
-.memory-card {
-    aspect-ratio: 1 / 1.2; /* Rectangle shape roughly like playing cards or game pieces */
-    border-radius: 6px;
-    cursor: pointer;
-    position: relative;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-    background: #ADD8E6;
-    border: 2px solid #333;
     display: flex;
+    flex-direction: column;
+
     align-items: center;
-    justify-content: center;
-    font-size: 3rem;
-    user-select: none;
-    min-width: 60px;
-    min-height: 72px;
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+
 }
 
-.memory-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 5px;
+#puzzle-title {
+
+    color: #222;
+
 }
 
-.memory-card.flipped {
-    background: #d3d3d3;
-}
+/* ==========================================================
+   Buttons
+========================================================== */
 
-.memory-card.matched {
-    background-color: #FFD700;
-    cursor: default;
-}
+.button-row {
 
-.memory-card.disappear {
-    animation: fadeOut 0.5s ease-out forwards;
-}
-
-@keyframes fadeOut {
-    to {
-        opacity: 0;
-        transform: scale(0.8);
-    }
-}
-
-.card-back {
-    width: 100%;
-    height: 100%;
     display: flex;
-    align-items: center;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+
     justify-content: center;
-    font-size: 2rem;
-    color: white;
+
 }
 
-.memory-grid {
-    display: grid;
-    gap: 8px;
-}
+.btn {
 
-.memory-grid.grid-cols-3 {
-    grid-template-columns: repeat(3, 1fr);
-}
+    padding: 12px 24px;
 
-.memory-grid.grid-cols-4 {
-    grid-template-columns: repeat(4, 1fr);
-}
-
-.memory-grid.grid-cols-5 {
-    grid-template-columns: repeat(5, 1fr);
-}
-
-.memory-grid.grid-cols-6 {
-    grid-template-columns: repeat(6, 1fr);
-}
-
-.memory-grid.grid-cols-8 {
-    grid-template-columns: repeat(8, 1fr);
-}
-
-.memory-grid .memory-card {
-    min-height: 78px; 
-    max-width: 145px;
-}
-
-/* Button styling */
-.difficulty-btn, #restart-btn {
-    padding: 10px 20px;
-    margin: 5px;
-    font-size: 16px;
-    background-color: #4CAF50;
-    color: white;
     border: none;
-    border-radius: 5px;
+
+    border-radius: 10px;
+
+    background: #2196F3;
+
+    color: white;
+
+    font-size: 1rem;
+
     cursor: pointer;
-    transition: background-color 0.3s ease;
+
+    transition: .2s;
+
 }
 
-.difficulty-btn:hover, #restart-btn:hover {
-    background-color: #45a049;
+.btn:hover {
+
+    background: #1976D2;
+
 }
 
-.difficulty-btn.active {
-    background-color: #2196F3;
-    box-shadow: 0 0 10px rgba(33, 150, 243, 0.5);
+.btn:active {
+
+    transform: scale(.96);
+
+}
+
+/* ==========================================================
+   Layout
+========================================================== */
+
+.game-layout {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 25px;
+
+}
+
+/* ==========================================================
+   Puzzle Board
+========================================================== */
+
+.board-section {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+#board-canvas {
+
+    background: white;
+
+    border: 4px solid #333;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+
+    max-width: 100%;
+
+    touch-action: none;
+
+}
+
+/* ==========================================================
+   Piece Tray
+========================================================== */
+
+.tray-section {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+}
+
+.piece-tray {
+
+    display: grid;
+
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+
+    gap: 12px;
+
+    padding: 15px;
+
+    min-height: 180px;
+
+    background: white;
+
+    border: 3px solid #999;
+
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,.15);
+
+}
+
+/* ==========================================================
+   Individual Puzzle Piece
+========================================================== */
+
+.puzzle-piece {
+
+    width: 90px;
+    height: 90px;
+
+    border: 2px solid #444;
+
+    border-radius: 8px;
+
+    background: white;
+
+    cursor: grab;
+
+    transition: transform .15s;
+
+    user-select: none;
+
+}
+
+.puzzle-piece:hover {
+
+    transform: scale(1.05);
+
+}
+
+.puzzle-piece:active {
+
+    cursor: grabbing;
+
+    transform: scale(1.08);
+
+}
+
+/* ==========================================================
+   Section Headings
+========================================================== */
+
+.board-section h2,
+.tray-section h2 {
+
+    color: #333;
+
+}
+
+/* ==========================================================
+   Responsive
+========================================================== */
+
+@media (max-width:700px) {
+
+    .button-row {
+
+        flex-direction: column;
+
+        width: 100%;
+
+    }
+
+    .btn {
+
+        width: 100%;
+
+    }
+
+    .piece-tray {
+
+        grid-template-columns: repeat(4, 1fr);
+
+    }
+
+}
+/*=========================================================
+Difficulty Menu
+=========================================================*/
+
+#difficulty-menu {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,0.6);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 5000;
+
+}
+
+#difficulty-menu.hidden {
+
+    display: none;
+
+}
+
+.difficulty-box {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 15px;
+
+    width: 320px;
+
+    max-width: 90%;
+
+    text-align: center;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,.3);
+
+}
+
+.difficulty-box h2 {
+
+    margin-top: 0;
+
+    margin-bottom: 20px;
+
+}
+
+.difficulty-option {
+
+    display: block;
+
+    width: 100%;
+
+    margin-bottom: 15px;
+
+    padding: 16px;
+
+    font-size: 22px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #4da6ff;
+
+    color: white;
+
+    cursor: pointer;
+
+}
+
+.difficulty-option:hover {
+
+    background: #2f8be6;
+
+}
+
+.difficulty-option small {
+
+    font-size: 14px;
+
+}
+
+#close-difficulty {
+
+    width: 100%;
+
+}
+/*==================================================
+Win Screen
+==================================================*/
+
+#win-screen {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,0.7);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 5000;
+
+}
+
+.win-panel {
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 16px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+
+    min-width: 320px;
+
+}
+
+.win-panel h1 {
+
+    margin-top: 0;
+
+}
+
+.win-panel button {
+
+    display: block;
+
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 15px;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+}
+/*==================================================
+Puzzle Menu
+==================================================*/
+
+#puzzle-menu {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,.7);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 4000;
+
+}
+
+.menu-panel {
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 12px;
+
+    min-width: 420px;
+
+    text-align: center;
+
+}
+
+#puzzle-list {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+
+    margin: 20px 0;
+
+}
+
+#puzzle-list button {
+
+    width: 100%;
+
+    padding: 12px;
+
+    cursor: pointer;
+
 }

@@ -1,54 +1,198 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#2196F3">
-    <meta name="description" content="A fun memory matching game for kids">
-    <title>Animal Memory Game for Kids!</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Kids Puzzle Game</title>
+
+    <link rel="icon" href="favicon.ico">
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%232196F3' width='192' height='192'/><text x='96' y='96' font-size='80' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='middle'>🎮</text></svg>">
+    <meta
+        name="theme-color"
+        content="#3498db">
+    <link rel="stylesheet" href="style.css">
+
 </head>
-<body style="margin: 0; padding: 20px;">
-    <!-- Start Screen - Difficulty Selection -->
-    <div id="start-screen" class="screen active">
-        <h1 style="text-align: center; margin-bottom: 40px;">Memory Game!</h1>
-        <div id="difficulty-container" style="text-align: center;">
-            <p style="font-size: 18px; margin-bottom: 20px;">Select Difficulty:</p>
-            <button class="difficulty-btn" data-level="0">Easy</button>
-            <button class="difficulty-btn" data-level="1">Medium</button>
-            <button class="difficulty-btn" data-level="2">Hard</button>
-        </div>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <h1>Loading Puzzle...</h1>
     </div>
-    
-    <!-- Game Screen -->
-    <div id="game-screen" class="screen">
-        <!-- Score display -->
-        <h1 id="score-board" style="text-align: center;">Memory Game!</h1>
-        
-        <!-- Your game will live in this container -->
-        <div id="game-container"></div>
-        
-        <!-- Restart button -->
-        <div style="text-align: center; margin-top: 30px;">
-            <button id="restart-btn">Restart Game</button>
-        </div>
+
+    <!-- Main Game -->
+    <div id="game-container" class="game-container hidden">
+
+        <!-- Header -->
+        <header class="game-header">
+
+            <h1 id="puzzle-title">
+                Paw Patrol Puzzle
+            </h1>
+
+            <div class="button-row">
+
+                <button
+                    id="reset-button"
+                    class="btn"
+                    type="button">
+                    🔄 Reset
+                </button>
+
+                <button
+                    id="difficulty-button"
+                    class="btn"
+                    type="button">
+                    ⭐ Difficulty
+                </button>
+               
+                <button 
+                    id="puzzle-button"
+                    class="btn"
+                    type="button">
+                    Choose Puzzle
+                </button>
+            
+            </div>
+
+        </header>
+
+        <!-- Game Layout -->
+        <main class="game-layout">
+
+            <!-- Puzzle Board -->
+            <section class="board-section">
+
+                <h2>Puzzle Board</h2>
+
+                <canvas
+                    id="board-canvas"
+                    width="600"
+                    height="450">
+                </canvas>
+
+            </section>
+
+            <!-- Piece Tray -->
+            <section class="tray-section">
+
+                <h2>Puzzle Pieces</h2>
+
+                <div id="piece-tray" class="piece-tray">
+
+                    <!-- Puzzle pieces will be inserted here by JavaScript -->
+
+                </div>
+
+            </section>
+
+        </main>
+
     </div>
-    
-    <script src="script.js"></script>
-    
-    <!-- Service Worker Registration -->
+
+    <script src="puzzle.js"></script>
     <script>
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('service-worker.js')
-          .then(registration => {
-            console.log('Service Worker registered successfully:', registration);
-          })
-          .catch(error => {
-            console.log('Service Worker registration failed:', error);
-          });
-      }
-    </script>
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker
+            .register("service-worker.js")
+            .then(() => {
+
+                console.log("Service Worker Registered");
+
+            })
+            .catch(error => {
+
+                console.error(error);
+
+            });
+
+    });
+
+}
+
+</script>
+
+
+<!-- Difficulty Menu -->
+<div id="difficulty-menu" class="hidden">
+
+    <div class="difficulty-box">
+
+        <h2>Choose Difficulty</h2>
+
+        <button class="difficulty-option" data-size="3">
+            🟢 Easy<br>
+            <small>9 Pieces</small>
+        </button>
+
+        <button class="difficulty-option" data-size="4">
+            🟡 Medium<br>
+            <small>16 Pieces</small>
+        </button>
+
+        <button class="difficulty-option" data-size="5">
+            🔴 Hard<br>
+            <small>25 Pieces</small>
+        </button>
+
+        <button id="close-difficulty" class="btn">
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+<!-- ==============================================
+Puzzle Menu
+============================================== -->
+
+<div id="puzzle-menu" class="hidden">
+
+    <div class="menu-panel">
+
+        <h2>Choose a Puzzle</h2>
+
+        <div id="puzzle-list"></div>
+
+        <button id="close-puzzle-menu">
+            Cancel
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ==============================================
+Win Screen
+============================================== -->
+
+<div id="win-screen" class="hidden">
+
+    <div class="win-panel">
+
+        <h1>Puzzle Complete!</h1>
+
+        <p>Great Job!</p>
+
+        <button id="play-again-button">
+            Play Again
+        </button>
+
+        <button id="main-menu-button">
+            Main Menu
+        </button>
+
+    </div>
+
+</div>
+
+
 </body>
+
 </html>
