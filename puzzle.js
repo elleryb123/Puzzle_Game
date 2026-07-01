@@ -430,6 +430,7 @@ function pointerDown(event) {
     draggingPiece.canvas.style.position = "fixed";
     draggingPiece.canvas.style.zIndex = "1000";
     draggingPiece.canvas.style.pointerEvents = "none";
+    document.body.style.touchAction = "none";
 
 // Keep the piece the same size while dragging
     draggingPiece.canvas.style.width = state.pieceWidth + "px";
@@ -453,8 +454,11 @@ function boardPointerDown(event) {
     }
     const rect = state.boardCanvas.getBoundingClientRect();
 
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
+    const scaleX = state.boardCanvas.width / rect.width;
+    const scaleY = state.boardCanvas.height / rect.height;
+
+    const x = (event.clientX - rect.left) * scaleX;
+    const y = (event.clientY - rect.top) * scaleY;
 
     const row = Math.floor(y / state.pieceHeight);
     const col = Math.floor(x / state.pieceWidth);
@@ -495,15 +499,21 @@ function movePiece(event) {
     if (!draggingPiece)
         return;
 
-    draggingPiece.canvas.style.left =
-        (event.clientX - draggingPiece.canvas.width / 2) + "px";
+    const width = draggingPiece.canvas.offsetWidth;
+    const height = draggingPiece.canvas.offsetHeight;
 
-    draggingPiece.canvas.style.top =
-        (event.clientY - draggingPiece.canvas.height / 2) + "px";
-const rect = state.boardCanvas.getBoundingClientRect();
+draggingPiece.canvas.style.left =
+    (event.clientX - width / 2) + "px";
 
-const x = event.clientX - rect.left;
-const y = event.clientY - rect.top;
+draggingPiece.canvas.style.top =
+    (event.clientY - height - 25) + "px";
+    const rect = state.boardCanvas.getBoundingClientRect();
+
+    const scaleX = state.boardCanvas.width / rect.width;
+    const scaleY = state.boardCanvas.height / rect.height;
+
+    const x = (event.clientX - rect.left) * scaleX;
+    const y = (event.clientY - rect.top) * scaleY;
 
 if (
     x >= 0 &&
@@ -535,9 +545,11 @@ function pointerUp(event) {
 
     const rect = state.boardCanvas.getBoundingClientRect();
 
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
+    const scaleX = state.boardCanvas.width / rect.width;
+    const scaleY = state.boardCanvas.height / rect.height;
 
+    const x = (event.clientX - rect.left) * scaleX;
+    const y = (event.clientY - rect.top) * scaleY;
     if (
         x >= 0 &&
         y >= 0 &&
@@ -599,6 +611,7 @@ else {
 
     window.removeEventListener("pointermove", movePiece);
     window.removeEventListener("pointerup", pointerUp);
+    document.body.style.touchAction = "";
 
 }
 /*=========================================================
