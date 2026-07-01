@@ -1,16 +1,16 @@
-const CACHE_NAME = "puzzle-game-v1";
+const CACHE_NAME = "puzzle-game-v2";
 
 const FILES_TO_CACHE = [
 
-    "/",
-    "/index.html",
-    "/style.css",
-    "/puzzle.js",
-    "/manifest.json",
+    "/Puzzle_Game/",
+    "/Puzzle_Game/index.html",
+    "/Puzzle_Game/style.css",
+    "/Puzzle_Game/puzzle.js",
+    "/Puzzle_Game/manifest.json",
 
-    "/favicon.ico",
-    "/icon-192.png",
-    "/icon-512.png"
+    "/Puzzle_Game/favicon.ico",
+    "/Puzzle_Game/icon-192.png",
+    "/Puzzle_Game/icon-512.png"
 
 ];
 

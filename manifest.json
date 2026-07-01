@@ -1,22 +1,22 @@
 {
   "name": "Kids Puzzle Game",
   "short_name": "Puzzle!",
-  "start_url": "/",
+  "start_url": "/Puzzle_Game/",
   "display": "standalone",
   "background_color": "#2c3e50",
   "theme_color": "#3498db",
   "description": "Fun puzzle game for kids on tablets and phones",
   "orientation": "any",
-  "scope": "/",
+  "scope": "/Puzzle_Game/",
   
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/Puzzle_Game/icon-192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/icon-512.png", 
+      "src": "/Puzzle_Game/icon-512.png", 
       "sizes": "512x512",
       "type": "image/png"
     }

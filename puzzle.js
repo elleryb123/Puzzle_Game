@@ -506,7 +506,7 @@ draggingPiece.canvas.style.left =
     (event.clientX - width / 2) + "px";
 
 draggingPiece.canvas.style.top =
-    (event.clientY - height - 25) + "px";
+    (event.clientY - height / 2) + "px";
     const rect = state.boardCanvas.getBoundingClientRect();
 
     const scaleX = state.boardCanvas.width / rect.width;
