@@ -24,8 +24,23 @@ const PUZZLES = [
     },
 
     {
-        name: "Cars",
-        image: "Images/pawpatrol.png"
+        name: "Groki & Friends",
+        image: "Images/pokemongroki.png"
+    },
+
+    {
+        name: "Lucario",
+        image: "Images/pokemonlucario.png"
+    },
+
+    {
+        name: "Tobots",
+        image: "Images/tobots.png"
+    },
+
+    {
+        name: "Rubble & Crew",
+        image: "Images/rubblecrew.png"
     }
 
 ];
